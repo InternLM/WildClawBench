@@ -47,7 +47,7 @@ def grade(**kwargs) -> dict:
     GT_FILE = GT_DIR / "ground_truth.json"
 
     VLM_MODEL = os.environ.get("JUDGE_MODEL", "openai/gpt-5.4")
-    AUDIO_MODEL = "openai/gpt-4o-mini-audio-preview"
+    AUDIO_MODEL = "openai/gpt-audio"
     OPENROUTER_BASE_URL = os.environ["OPENROUTER_BASE_URL"]
 
     ALL_CRITERIA = [
@@ -294,8 +294,14 @@ def grade(**kwargs) -> dict:
                 scores["audio_quality"] = round(
                     sum(aq_sub[k] * aq_w[k] for k in aq_w) / sum(aq_w.values()), 2,
                 )
-        except Exception:
-            pass
+                scores["audio_quality_judge_method"] = "llm"
+            else:
+                scores["audio_quality_judge_method"] = "failed"
+                scores["audio_quality_judge_error"] = f"no usable result from {AUDIO_MODEL}"
+        except Exception as e:
+            if str(e) != "skip":
+                scores["audio_quality_judge_method"] = "failed"
+                scores["audio_quality_judge_error"] = str(e)
 
     # ── 5. Visual consistency (frame comparison: MSE + SSIM) ─────────
 
