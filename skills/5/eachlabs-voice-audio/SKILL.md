@@ -90,7 +90,7 @@ curl -X POST https://api.eachlabs.ai/v1/prediction \
     "version": "0.0.1",
     "input": {
       "text": "Welcome to our product demo. Today we will walk through the key features.",
-      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "voice_id": "OZ0L6eISlOejga3XjDFt",
       "model_id": "eleven_v3",
       "stability": 0.5,
       "similarity_boost": 0.7
@@ -193,16 +193,16 @@ The `elevenlabs-text-to-speech` model supports these voice IDs. Pass the raw ID 
 
 | Voice ID | Notes |
 |----------|-------|
-| `EXAVITQu4vr4xnSDxMaL` | Default voice |
+| `OZ0L6eISlOejga3XjDFt` | Default voice |
 | `9BWtsMINqrJLrRacOk9x` | — |
-| `CwhRBWXzGAHq8TQ4Fs17` | — |
-| `FGY2WhTYpPnrIDTdsKH5` | — |
-| `JBFqnCBsd6RMkjVDRZzb` | — |
-| `N2lVS1w4EtoT3dr4eOWO` | — |
-| `TX3LPaxmHKxFdv7VOQHJ` | — |
+| `gOupLcAkjEnguROwi4oS` | — |
+| `WQP7cQUF5aAS6Axh5yaa` | — |
+| `6WwXjDDEMyNmFG95zycZ` | — |
+| `fs2OqxduwXgp9foh2xjK` | — |
+| `ktkP7Nsj67dw2zcplQYt` | — |
 | `XB0fDUnXU5powFXDhCwa` | — |
-| `onwK4e9ZLuTAKqWW03F9` | — |
-| `pFZP5JQG7iQjIQuC4Bku` | — |
+| `fnYMz3F5gMEDGMWcH1ex` | — |
+| `22N9cF8z0o7y23njdyaY` | — |
 
 ## Parameter Reference
 
