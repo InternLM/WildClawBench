@@ -263,7 +263,7 @@ def extract_usage_from_jsonl(jsonl_path: Path) -> dict:
     }
     if not jsonl_path.exists():
         return totals
-    for line in jsonl_path.read_text(encoding="utf-8").splitlines():
+    for line in jsonl_path.read_text(encoding="utf-8").split("\n"):
         line = line.strip()
         if not line:
             continue

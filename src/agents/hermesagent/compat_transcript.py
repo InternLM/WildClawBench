@@ -29,13 +29,8 @@ def _load_messages(sessions_dir: str, trajectory_jsonl: str) -> list[dict[str, A
     if not trajectory_path.exists():
         return []
     try:
-        lines = trajectory_path.read_text(encoding="utf-8").splitlines()
-    except Exception:
-        return []
-    if not lines:
-        return []
-    try:
-        payload = json.loads(lines[-1])
+        text = trajectory_path.read_text(encoding="utf-8").rstrip("\n")
+        payload = json.loads(text.rsplit("\n", 1)[-1])
     except Exception:
         return []
     conversations = payload.get("conversations", [])
