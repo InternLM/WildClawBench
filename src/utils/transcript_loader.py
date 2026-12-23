@@ -16,7 +16,9 @@ def _safe_json_loads(text: str) -> Any | None:
 
 def _parse_json_lines(raw: str) -> list[Any]:
     rows: list[Any] = []
-    for line in raw.splitlines():
+    # read_text normalizes file newlines. Unicode separators inside JSON
+    # strings (e.g. U+2028) are message content, not record boundaries.
+    for line in raw.split("\n"):
         line = line.strip()
         if not line:
             continue
