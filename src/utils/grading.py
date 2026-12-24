@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import subprocess
 import tempfile
@@ -166,6 +167,18 @@ def run_grading(
 
     finally:
         Path(runner_host).unlink(missing_ok=True)
+
+    # The summary expects a mapping and renders each numeric score as a bar.
+    # json.loads also accepts non-finite floats, which cannot be converted to int.
+    if not isinstance(scores, dict):
+        return _grading_error(
+            output_dir, task_id, "grading result must be a JSON object", write_error_score
+        )
+    for key, value in scores.items():
+        if isinstance(value, float) and not math.isfinite(value):
+            return _grading_error(
+                output_dir, task_id, f"non-finite score for {key}", write_error_score
+            )
 
     _write_score(output_dir, task_id, scores)
     return scores
