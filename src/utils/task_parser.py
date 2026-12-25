@@ -26,7 +26,17 @@ def parse_task_md(task_file: Path) -> dict:
     sections: dict[str, str] = {}
     current_section: Optional[str] = None
     lines: list[str] = []
+    fence = None
     for line in body.split("\n"):
+        # Headings in a Markdown example or a script are section content.
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence is not None:
+            lines.append(line)
+            if marker and marker.group(1).startswith(fence) and not marker.group(2).strip():
+                fence = None
+            continue
+        if marker:
+            fence = marker.group(1)
         header = re.match(r"^##\s+(.+)$", line)
         if header:
             if current_section is not None:
