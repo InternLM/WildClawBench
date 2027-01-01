@@ -498,7 +498,7 @@ roller collect --bench wildclawbench --bench-root /path/to/WildClawBench \
 roller export runs/my-model --format hf --output dataset
 ```
 
-Roller runs rollouts in parallel, retries failed ones, and resumes an interrupted run with `--resume`. `--harness` also takes `codex`, `claude-code`, `hermes`, `opencode`, `deepseek`, and `pi`. Besides the Hugging Face folder, it exports SFT records with `messages` and `tools`, and [ATIF](https://valen-team.github.io/roller/traces/trajectory-outputs/#atif-export) files that Harbor loads. [Roller-WildClawBench-Trajectories](https://huggingface.co/datasets/Valen-Team/Roller-WildClawBench-Trajectories) is a dataset made this way, and the [WildClawBench guide](https://valen-team.github.io/roller/benches/wildclawbench/) covers the setup.
+Roller runs rollouts in parallel, retries failed ones, and resumes an interrupted run with `--resume`. `--harness` also takes `codex`, `claude-code`, `hermes`, `opencode`, `deepseek`, and `pi`. Besides the Hugging Face folder, it exports SFT records with `messages` and `tools`, and [ATIF](https://valen-team.github.io/roller/docs/cli/#export) files that Harbor loads. [Roller-WildClawBench-Trajectories](https://huggingface.co/datasets/Valen-Team/Roller-WildClawBench-Trajectories) is a dataset made this way, and the [WildClawBench guide](https://valen-team.github.io/roller/docs/benchmarks/) covers the setup.
 
 For Roller collections, two additional task images are available on GHCR:
 
