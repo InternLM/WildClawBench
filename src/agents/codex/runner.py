@@ -1084,7 +1084,7 @@ if __name__ == "__main__":
         # Function call (codex tool call) 鈫?openclaw tool_use block inside an
         # assistant message so graders that scan `content[*].type=="tool_use"`
         # can see it.
-        if ptype in ("function_call", "tool_call", "function-call"):
+        if ptype in ("function_call", "tool_call", "function-call", "custom_tool_call"):
             name = payload.get("name") or payload.get("tool_name") or "unknown"
             call_id = (
                 payload.get("call_id")
@@ -1094,7 +1094,10 @@ if __name__ == "__main__":
             )
             arguments = payload.get("arguments") or payload.get("input") or ""
             parsed_input: Any
-            if isinstance(arguments, str):
+            if ptype == "custom_tool_call":
+                # Custom tools take freeform text, even when it happens to be valid JSON.
+                parsed_input = {"_raw": arguments}
+            elif isinstance(arguments, str):
                 try:
                     parsed_input = json.loads(arguments) if arguments else {}
                 except json.JSONDecodeError:
@@ -1119,14 +1122,20 @@ if __name__ == "__main__":
 
         # Tool output 鈫?openclaw tool_result inside a user message (Anthropic
         # convention that openclaw graders mirror).
-        if ptype in ("function_call_output", "tool_result", "function-call-output"):
+        if ptype in (
+            "function_call_output", "tool_result", "function-call-output", "custom_tool_call_output"
+        ):
             call_id = (
                 payload.get("call_id")
                 or payload.get("callId")
                 or payload.get("id")
                 or ""
             )
-            output = payload.get("output") or payload.get("result") or ""
+            if ptype == "custom_tool_call_output":
+                # An empty content array is a valid custom tool output.
+                output = payload.get("output", "")
+            else:
+                output = payload.get("output") or payload.get("result") or ""
             if isinstance(output, (dict, list)):
                 try:
                     output_text = json.dumps(output, ensure_ascii=False)
