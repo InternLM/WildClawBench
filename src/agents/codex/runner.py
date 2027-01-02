@@ -1037,7 +1037,7 @@ if __name__ == "__main__":
         Returns the number of emitted openclaw records.
         """
         out_lines: list[str] = []
-        for raw in src.read_text(encoding="utf-8", errors="ignore").splitlines():
+        for raw in src.read_text(encoding="utf-8", errors="ignore").split("\n"):
             line = raw.strip()
             if not line.startswith("{"):
                 continue
@@ -1261,7 +1261,7 @@ if __name__ == "__main__":
         assistant_message_count = 0
         cost_sum = 0.0
 
-        for raw in jsonl_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        for raw in jsonl_path.read_text(encoding="utf-8", errors="ignore").split("\n"):
             line = raw.strip()
             if not line.startswith("{"):
                 continue
